@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs / local runtime state
+*.log
+
+# Never commit personal context files (the plugin reads these from ~/.claude at runtime)
+FACTS.md

@@ -1,0 +1,9 @@
+# Normalize line endings: store text as LF in the repo
+* text=auto eol=lf
+
+# Shell scripts must always be LF — they run under bash (Linux/WSL/Git Bash)
+*.sh text eol=lf
+
+# Keep these explicit
+*.md   text
+*.json text

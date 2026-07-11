@@ -1,0 +1,13 @@
+{
+  "name": "warfighter-ops",
+  "owner": {
+    "name": "Kolton Bernhardt"
+  },
+  "plugins": [
+    {
+      "name": "warfighter",
+      "source": "./",
+      "description": "Multi-agent command stack: commandpost governs, council decides, fireteam executes. 11 agents, 3 skills, 2 hooks."
+    }
+  ]
+}
