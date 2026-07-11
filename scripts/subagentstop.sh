@@ -6,8 +6,17 @@ CP_DIR="$HOME/.claude/commandpost"
 LOG="$CP_DIR/operations.log"
 mkdir -p "$CP_DIR" 2>/dev/null || exit 0
 
+# Resolve a working Python (python3 may be a non-functional Windows Store stub)
+PY=""
+for _py in python3 python py; do
+  if command -v "$_py" >/dev/null 2>&1 && "$_py" -c '' >/dev/null 2>&1; then
+    PY="$_py"; break
+  fi
+done
+
 INPUT="$(cat 2>/dev/null || true)"
-LINE="$(printf '%s' "$INPUT" | python3 -c '
+if [ -n "$PY" ]; then
+  LINE="$(printf '%s' "$INPUT" | "$PY" -c '
 import sys, json, datetime
 try:
     d = json.load(sys.stdin)
@@ -19,6 +28,9 @@ try:
 except Exception:
     print("")
 ' 2>/dev/null || echo "")"
+else
+  LINE=""
+fi
 
 [ -n "$LINE" ] && echo "$LINE" >> "$LOG"
 

@@ -16,9 +16,18 @@ if [ -n "$PLUGIN_ROOT" ]; then
   [ -e "$CP_DIR/commander-doctrine.md" ] || cp "$SEED_DIR/references/commander-doctrine.md" "$CP_DIR/commander-doctrine.md" 2>/dev/null || true
 fi
 
+# --- Resolve a working Python (python3 may be a non-functional Windows Store stub) ---
+PY=""
+for _py in python3 python py; do
+  if command -v "$_py" >/dev/null 2>&1 && "$_py" -c '' >/dev/null 2>&1; then
+    PY="$_py"; break
+  fi
+done
+
 # --- Model detection from hook stdin JSON (model field not guaranteed) ---
 INPUT="$(cat 2>/dev/null || true)"
-MODEL="$(printf '%s' "$INPUT" | python3 -c '
+if [ -n "$PY" ]; then
+  MODEL="$(printf '%s' "$INPUT" | "$PY" -c '
 import sys, json
 try:
     d = json.load(sys.stdin)
@@ -32,6 +41,9 @@ try:
 except Exception:
     print("")
 ' 2>/dev/null || echo "")"
+else
+  MODEL=""
+fi
 
 LOWER="$(printf '%s' "$MODEL" | tr '[:upper:]' '[:lower:]')"
 
